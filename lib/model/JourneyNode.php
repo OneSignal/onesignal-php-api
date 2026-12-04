@@ -364,6 +364,10 @@ class JourneyNode implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
+        if (!is_null($this->container['user_ttl_seconds']) && ($this->container['user_ttl_seconds'] > 2147483647)) {
+            $invalidProperties[] = "invalid value for 'user_ttl_seconds', must be smaller than or equal to 2147483647.";
+        }
+
         if (!is_null($this->container['user_ttl_seconds']) && ($this->container['user_ttl_seconds'] < 1)) {
             $invalidProperties[] = "invalid value for 'user_ttl_seconds', must be bigger than or equal to 1.";
         }
@@ -695,6 +699,9 @@ class JourneyNode implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setUserTtlSeconds($user_ttl_seconds)
     {
 
+        if (!is_null($user_ttl_seconds) && ($user_ttl_seconds > 2147483647)) {
+            throw new \InvalidArgumentException('invalid value for $user_ttl_seconds when calling JourneyNode., must be smaller than or equal to 2147483647.');
+        }
         if (!is_null($user_ttl_seconds) && ($user_ttl_seconds < 1)) {
             throw new \InvalidArgumentException('invalid value for $user_ttl_seconds when calling JourneyNode., must be bigger than or equal to 1.');
         }
