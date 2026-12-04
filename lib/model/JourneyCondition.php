@@ -209,6 +209,16 @@ class JourneyCondition implements ModelInterface, ArrayAccess, \JsonSerializable
     public const ACTION_RECEIVED = 'received';
     public const ACTION_CLICKED = 'clicked';
     public const ACTION_OPENED = 'opened';
+    public const ACTION_SENT = 'sent';
+    public const ACTION_FAILED = 'failed';
+    public const ACTION_UNSUBSCRIBED = 'unsubscribed';
+    public const ACTION_REPORTED_AS_SPAM = 'reported_as_spam';
+    public const ACTION_HARD_BOUNCED = 'hard_bounced';
+    public const ACTION_SUPPRESSED = 'suppressed';
+    public const ACTION_REPLIED = 'replied';
+    public const ACTION_NOT_RECEIVED = 'not_received';
+    public const ACTION_NOT_CLICKED = 'not_clicked';
+    public const ACTION_NOT_OPENED = 'not_opened';
 
     /**
      * Gets allowable values of the enum
@@ -235,6 +245,16 @@ class JourneyCondition implements ModelInterface, ArrayAccess, \JsonSerializable
             self::ACTION_RECEIVED,
             self::ACTION_CLICKED,
             self::ACTION_OPENED,
+            self::ACTION_SENT,
+            self::ACTION_FAILED,
+            self::ACTION_UNSUBSCRIBED,
+            self::ACTION_REPORTED_AS_SPAM,
+            self::ACTION_HARD_BOUNCED,
+            self::ACTION_SUPPRESSED,
+            self::ACTION_REPLIED,
+            self::ACTION_NOT_RECEIVED,
+            self::ACTION_NOT_CLICKED,
+            self::ACTION_NOT_OPENED,
         ];
     }
 
@@ -404,7 +424,7 @@ class JourneyCondition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets action
      *
-     * @param string|null $action on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.
+     * @param string|null $action on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
      *
      * @return self
      */
