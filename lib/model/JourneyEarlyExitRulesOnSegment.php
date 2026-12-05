@@ -59,7 +59,8 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
       * @var string[]
       */
     protected static $openAPITypes = [
-        'included_segment_ids' => 'string[]'
+        'included_segment_ids' => 'string[]',
+        'excluded_segment_ids' => 'string[]'
     ];
 
     /**
@@ -70,7 +71,8 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'included_segment_ids' => null
+        'included_segment_ids' => null,
+        'excluded_segment_ids' => null
     ];
 
     /**
@@ -100,7 +102,8 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $attributeMap = [
-        'included_segment_ids' => 'included_segment_ids'
+        'included_segment_ids' => 'included_segment_ids',
+        'excluded_segment_ids' => 'excluded_segment_ids'
     ];
 
     /**
@@ -109,7 +112,8 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $setters = [
-        'included_segment_ids' => 'setIncludedSegmentIds'
+        'included_segment_ids' => 'setIncludedSegmentIds',
+        'excluded_segment_ids' => 'setExcludedSegmentIds'
     ];
 
     /**
@@ -118,7 +122,8 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $getters = [
-        'included_segment_ids' => 'getIncludedSegmentIds'
+        'included_segment_ids' => 'getIncludedSegmentIds',
+        'excluded_segment_ids' => 'getExcludedSegmentIds'
     ];
 
     /**
@@ -179,6 +184,7 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
     public function __construct(?array $data = null)
     {
         $this->container['included_segment_ids'] = $data['included_segment_ids'] ?? null;
+        $this->container['excluded_segment_ids'] = $data['excluded_segment_ids'] ?? null;
     }
 
     /**
@@ -218,13 +224,37 @@ class JourneyEarlyExitRulesOnSegment implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets included_segment_ids
      *
-     * @param string[]|null $included_segment_ids Exit when the user enters any of these segments.
+     * @param string[]|null $included_segment_ids The user exits the Journey when they belong to any included segment and no excluded segments.
      *
      * @return self
      */
     public function setIncludedSegmentIds($included_segment_ids)
     {
         $this->container['included_segment_ids'] = $included_segment_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets excluded_segment_ids
+     *
+     * @return string[]|null
+     */
+    public function getExcludedSegmentIds()
+    {
+        return $this->container['excluded_segment_ids'];
+    }
+
+    /**
+     * Sets excluded_segment_ids
+     *
+     * @param string[]|null $excluded_segment_ids If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.
+     *
+     * @return self
+     */
+    public function setExcludedSegmentIds($excluded_segment_ids)
+    {
+        $this->container['excluded_segment_ids'] = $excluded_segment_ids;
 
         return $this;
     }

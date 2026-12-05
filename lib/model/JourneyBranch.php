@@ -208,6 +208,14 @@ class JourneyBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['weight']) && ($this->container['weight'] > 100)) {
+            $invalidProperties[] = "invalid value for 'weight', must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['weight']) && ($this->container['weight'] < 0)) {
+            $invalidProperties[] = "invalid value for 'weight', must be bigger than or equal to 0.";
+        }
+
         return $invalidProperties;
     }
 
@@ -290,6 +298,14 @@ class JourneyBranch implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function setWeight($weight)
     {
+
+        if (!is_null($weight) && ($weight > 100)) {
+            throw new \InvalidArgumentException('invalid value for $weight when calling JourneyBranch., must be smaller than or equal to 100.');
+        }
+        if (!is_null($weight) && ($weight < 0)) {
+            throw new \InvalidArgumentException('invalid value for $weight when calling JourneyBranch., must be bigger than or equal to 0.');
+        }
+
         $this->container['weight'] = $weight;
 
         return $this;
