@@ -61,7 +61,9 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     protected static $openAPITypes = [
         'extra_fields' => 'string[]',
         'last_active_since' => 'string',
-        'segment_name' => 'string'
+        'segment_name' => 'string',
+        'segment_id' => 'string',
+        'include_unsubscribed' => 'bool'
     ];
 
     /**
@@ -74,7 +76,9 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     protected static $openAPIFormats = [
         'extra_fields' => null,
         'last_active_since' => null,
-        'segment_name' => null
+        'segment_name' => null,
+        'segment_id' => null,
+        'include_unsubscribed' => null
     ];
 
     /**
@@ -106,7 +110,9 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     protected static $attributeMap = [
         'extra_fields' => 'extra_fields',
         'last_active_since' => 'last_active_since',
-        'segment_name' => 'segment_name'
+        'segment_name' => 'segment_name',
+        'segment_id' => 'segment_id',
+        'include_unsubscribed' => 'include_unsubscribed'
     ];
 
     /**
@@ -117,7 +123,9 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     protected static $setters = [
         'extra_fields' => 'setExtraFields',
         'last_active_since' => 'setLastActiveSince',
-        'segment_name' => 'setSegmentName'
+        'segment_name' => 'setSegmentName',
+        'segment_id' => 'setSegmentId',
+        'include_unsubscribed' => 'setIncludeUnsubscribed'
     ];
 
     /**
@@ -128,7 +136,9 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     protected static $getters = [
         'extra_fields' => 'getExtraFields',
         'last_active_since' => 'getLastActiveSince',
-        'segment_name' => 'getSegmentName'
+        'segment_name' => 'getSegmentName',
+        'segment_id' => 'getSegmentId',
+        'include_unsubscribed' => 'getIncludeUnsubscribed'
     ];
 
     /**
@@ -191,6 +201,8 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         $this->container['extra_fields'] = $data['extra_fields'] ?? null;
         $this->container['last_active_since'] = $data['last_active_since'] ?? null;
         $this->container['segment_name'] = $data['segment_name'] ?? null;
+        $this->container['segment_id'] = $data['segment_id'] ?? null;
+        $this->container['include_unsubscribed'] = $data['include_unsubscribed'] ?? null;
     }
 
     /**
@@ -230,7 +242,7 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets extra_fields
      *
-     * @param string[]|null $extra_fields Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.
+     * @param string[]|null $extra_fields Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.
      *
      * @return self
      */
@@ -278,13 +290,61 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets segment_name
      *
-     * @param string|null $segment_name Export all devices belonging to the segment.
+     * @param string|null $segment_name The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.
      *
      * @return self
      */
     public function setSegmentName($segment_name)
     {
         $this->container['segment_name'] = $segment_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets segment_id
+     *
+     * @return string|null
+     */
+    public function getSegmentId()
+    {
+        return $this->container['segment_id'];
+    }
+
+    /**
+     * Sets segment_id
+     *
+     * @param string|null $segment_id The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.
+     *
+     * @return self
+     */
+    public function setSegmentId($segment_id)
+    {
+        $this->container['segment_id'] = $segment_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets include_unsubscribed
+     *
+     * @return bool|null
+     */
+    public function getIncludeUnsubscribed()
+    {
+        return $this->container['include_unsubscribed'];
+    }
+
+    /**
+     * Sets include_unsubscribed
+     *
+     * @param bool|null $include_unsubscribed Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+     *
+     * @return self
+     */
+    public function setIncludeUnsubscribed($include_unsubscribed)
+    {
+        $this->container['include_unsubscribed'] = $include_unsubscribed;
 
         return $this;
     }
