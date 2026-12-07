@@ -481,7 +481,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -835,7 +835,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -1268,7 +1268,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -1682,7 +1682,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -2016,7 +2016,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -2354,7 +2354,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -2734,7 +2734,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -3114,7 +3114,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -3452,7 +3452,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -3826,7 +3826,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -4282,7 +4282,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -4620,7 +4620,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -5038,7 +5038,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -5473,7 +5473,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -5809,7 +5809,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -6191,7 +6191,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -6573,7 +6573,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -6856,7 +6856,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -7216,7 +7216,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -7510,7 +7510,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -7926,7 +7926,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -8264,7 +8264,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -8647,7 +8647,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -8674,7 +8674,7 @@ class DefaultApi
      *
      * @throws \onesignal\client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \onesignal\client\model\ExportSubscriptionsSuccessResponse|\onesignal\client\model\GenericError|\onesignal\client\model\RateLimitError|\onesignal\client\model\GenericError
+     * @return \onesignal\client\model\ExportSubscriptionsSuccessResponse|\onesignal\client\model\GenericError|\onesignal\client\model\GenericError|\onesignal\client\model\RateLimitError|\onesignal\client\model\GenericError
      */
     public function exportSubscriptions($app_id, $export_subscriptions_request_body = null)
     {
@@ -8692,7 +8692,7 @@ class DefaultApi
      *
      * @throws \onesignal\client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \onesignal\client\model\ExportSubscriptionsSuccessResponse|\onesignal\client\model\GenericError|\onesignal\client\model\RateLimitError|\onesignal\client\model\GenericError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \onesignal\client\model\ExportSubscriptionsSuccessResponse|\onesignal\client\model\GenericError|\onesignal\client\model\GenericError|\onesignal\client\model\RateLimitError|\onesignal\client\model\GenericError, HTTP status code, HTTP response headers (array of strings)
      */
     public function exportSubscriptionsWithHttpInfo($app_id, $export_subscriptions_request_body = null)
     {
@@ -8764,6 +8764,21 @@ class DefaultApi
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
+                case 403:
+                    if ('\onesignal\client\model\GenericError' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\onesignal\client\model\GenericError' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\onesignal\client\model\GenericError', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
                 case 429:
                     if ('\onesignal\client\model\RateLimitError' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
@@ -8808,6 +8823,14 @@ class DefaultApi
                     $e->setResponseObject($data);
                     break;
                 case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\onesignal\client\model\GenericError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\onesignal\client\model\GenericError',
@@ -8998,7 +9021,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -9391,7 +9414,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -9742,7 +9765,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -10082,7 +10105,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -10403,7 +10426,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -10826,7 +10849,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -11283,7 +11306,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -11646,7 +11669,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -11984,7 +12007,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -12367,7 +12390,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -12747,7 +12770,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -13144,7 +13167,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -13560,7 +13583,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -13956,7 +13979,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -14324,7 +14347,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -14717,7 +14740,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -15285,7 +15308,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -15621,7 +15644,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -15997,7 +16020,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -16411,7 +16434,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -16790,7 +16813,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -17143,7 +17166,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -17500,7 +17523,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -17968,7 +17991,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -18455,7 +18478,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -18831,7 +18854,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -19247,7 +19270,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -19547,7 +19570,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -19942,7 +19965,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -20296,7 +20319,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -20706,7 +20729,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -21023,7 +21046,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -21382,7 +21405,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -21741,7 +21764,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -22139,7 +22162,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -22499,7 +22522,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
@@ -22896,7 +22919,7 @@ class DefaultApi
         }
 
         // Adding the telemetry header
-        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.19.0';
+        $defaultHeaders['OS-Usage-Data'] = 'kind=sdk, sdk-name=onesignal-php, version=5.20.0';
 
         $headers = array_merge(
             $defaultHeaders,
