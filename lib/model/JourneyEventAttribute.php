@@ -304,7 +304,7 @@ class JourneyEventAttribute implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets operator
      *
-     * @param string $operator Comparison operator.
+     * @param string $operator Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.
      *
      * @return self
      */

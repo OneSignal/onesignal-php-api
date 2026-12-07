@@ -245,7 +245,7 @@ class CustomEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets name
      *
-     * @param string $name The identifier or name of the event. Maximum 128 characters.
+     * @param string $name The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
      *
      * @return self
      */

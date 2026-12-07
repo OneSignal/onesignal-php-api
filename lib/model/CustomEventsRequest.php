@@ -221,7 +221,7 @@ class CustomEventsRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets events
      *
-     * @param \onesignal\client\model\CustomEvent[] $events events
+     * @param \onesignal\client\model\CustomEvent[] $events Array of event objects to be recorded. Maximum size of each event's properties is under 2 KB. Maximum size of request is 1 MB.
      *
      * @return self
      */
