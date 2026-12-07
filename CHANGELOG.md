@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.20.0](https://github.com/OneSignal/onesignal-php-api/compare/v5.19.0...v5.20.0) (2026-12-07)
+
+### Features
+
+* add v5.20.0 package updates ([4e70550](https://github.com/OneSignal/onesignal-php-api/commit/4e70550336e5b866968f60886826ae736e8613af))
+* add v5.20.0 package updates ([#124](https://github.com/OneSignal/onesignal-php-api/issues/124)) ([0ec9063](https://github.com/OneSignal/onesignal-php-api/commit/0ec9063f3b2bf36a726ebcb726370e338f1024e7))
+
 ## [5.19.0](https://github.com/OneSignal/onesignal-php-api/compare/v5.18.0...v5.19.0) (2026-11-20)
 
 ### Features
