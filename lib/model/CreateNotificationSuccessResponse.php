@@ -98,6 +98,16 @@ class CreateNotificationSuccessResponse implements ModelInterface, ArrayAccess, 
     }
 
     /**
+     * Required properties that can be null. The serializer sends these as null.
+     *
+     * @return string[]
+     */
+    public static function requiredNullables()
+    {
+        return [];
+    }
+
+    /**
      * Array of attributes where the key is the local name,
      * and the value is the original name
      *
@@ -278,7 +288,7 @@ class CreateNotificationSuccessResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets errors
      *
-     * @param mixed|null $errors Polymorphic field: may be an array of human-readable strings and/or an object (for example with `invalid_aliases`, `invalid_external_user_ids`, or `invalid_player_ids`) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize.
+     * @param mixed|null $errors Polymorphic field: may be an array of human-readable strings and/or an object (for example with `invalid_aliases`, `invalid_external_user_ids`, or `invalid_player_ids`) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize. The array can hold more than one reason. If SMS sending is disabled for the app, the array holds one reason per cause: `Sending disabled: volume limit exceeded`, `Sending disabled: spend limit exceeded`, or `Sending disabled: SMS account misconfigured`.
      *
      * @return self
      */
