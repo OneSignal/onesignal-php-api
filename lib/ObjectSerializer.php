@@ -100,6 +100,8 @@ class ObjectSerializer
                     }
                     if ($value !== null) {
                         $values[$data::attributeMap()[$property]] = self::sanitizeForSerialization($value, $openAPIType, $formats[$property]);
+                    } elseif (method_exists($data, 'requiredNullables') && in_array($property, $data::requiredNullables(), true)) {
+                        $values[$data::attributeMap()[$property]] = null;
                     }
                 }
             } else {
