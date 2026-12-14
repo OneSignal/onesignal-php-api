@@ -99,6 +99,16 @@ class EmailReputationResponse implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Required properties that can be null. The serializer sends these as null.
+     *
+     * @return string[]
+     */
+    public static function requiredNullables()
+    {
+        return [];
+    }
+
+    /**
      * Array of attributes where the key is the local name,
      * and the value is the original name
      *

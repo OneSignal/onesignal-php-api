@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**createApiKey()**](DefaultApi.md#createApiKey) | **POST** /apps/{app_id}/auth/tokens | Create API key
 [**createApp()**](DefaultApi.md#createApp) | **POST** /apps | Create an app
 [**createCustomEvents()**](DefaultApi.md#createCustomEvents) | **POST** /apps/{app_id}/custom_events | Create custom events
+[**createInAppMessage()**](DefaultApi.md#createInAppMessage) | **POST** /apps/{app_id}/in_app_messages | Create in-app message
 [**createJourney()**](DefaultApi.md#createJourney) | **POST** /apps/{app_id}/journeys | Create journey
 [**createNotification()**](DefaultApi.md#createNotification) | **POST** /notifications | Create notification
 [**createSegment()**](DefaultApi.md#createSegment) | **POST** /apps/{app_id}/segments | Create Segment
@@ -19,6 +20,7 @@ Method | HTTP request | Description
 [**createUser()**](DefaultApi.md#createUser) | **POST** /apps/{app_id}/users | 
 [**deleteAlias()**](DefaultApi.md#deleteAlias) | **DELETE** /apps/{app_id}/users/by/{alias_label}/{alias_id}/identity/{alias_label_to_delete} | 
 [**deleteApiKey()**](DefaultApi.md#deleteApiKey) | **DELETE** /apps/{app_id}/auth/tokens/{token_id} | Delete API key
+[**deleteInAppMessage()**](DefaultApi.md#deleteInAppMessage) | **DELETE** /apps/{app_id}/in_app_messages/{in_app_message_id} | Delete in-app message
 [**deleteJourney()**](DefaultApi.md#deleteJourney) | **DELETE** /apps/{app_id}/journeys/{journey_id} | Delete journey
 [**deleteSegment()**](DefaultApi.md#deleteSegment) | **DELETE** /apps/{app_id}/segments/{segment_id} | Delete Segment
 [**deleteSubscription()**](DefaultApi.md#deleteSubscription) | **DELETE** /apps/{app_id}/subscriptions/{subscription_id} | 
@@ -44,12 +46,14 @@ Method | HTTP request | Description
 [**getSegments()**](DefaultApi.md#getSegments) | **GET** /apps/{app_id}/segments | Get Segments
 [**getUser()**](DefaultApi.md#getUser) | **GET** /apps/{app_id}/users/by/{alias_label}/{alias_id} | 
 [**listAuditLogs()**](DefaultApi.md#listAuditLogs) | **GET** /organizations/{organization_id}/audit_logs | List audit logs
+[**pauseOrResumeInAppMessage()**](DefaultApi.md#pauseOrResumeInAppMessage) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled | Pause or resume in-app message
 [**rotateApiKey()**](DefaultApi.md#rotateApiKey) | **POST** /apps/{app_id}/auth/tokens/{token_id}/rotate | Rotate API key
 [**startLiveActivity()**](DefaultApi.md#startLiveActivity) | **POST** /apps/{app_id}/activities/activity/{activity_type} | Start Live Activity
 [**transferSubscription()**](DefaultApi.md#transferSubscription) | **PATCH** /apps/{app_id}/subscriptions/{subscription_id}/owner | 
 [**unsubscribeEmailWithToken()**](DefaultApi.md#unsubscribeEmailWithToken) | **POST** /apps/{app_id}/notifications/{notification_id}/unsubscribe | Unsubscribe with token
 [**updateApiKey()**](DefaultApi.md#updateApiKey) | **PATCH** /apps/{app_id}/auth/tokens/{token_id} | Update API key
 [**updateApp()**](DefaultApi.md#updateApp) | **PUT** /apps/{app_id} | Update an app
+[**updateInAppMessage()**](DefaultApi.md#updateInAppMessage) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id} | Update in-app message
 [**updateJourney()**](DefaultApi.md#updateJourney) | **PATCH** /apps/{app_id}/journeys/{journey_id} | Update journey
 [**updateJourneyNode()**](DefaultApi.md#updateJourneyNode) | **PATCH** /apps/{app_id}/journeys/{journey_id}/nodes/{node_id} | Update journey node
 [**updateLiveActivity()**](DefaultApi.md#updateLiveActivity) | **POST** /apps/{app_id}/live_activities/{activity_id}/notifications | Update a Live Activity via Push
@@ -59,6 +63,9 @@ Method | HTTP request | Description
 [**updateTemplate()**](DefaultApi.md#updateTemplate) | **PATCH** /templates/{template_id} | Update template
 [**updateUser()**](DefaultApi.md#updateUser) | **PATCH** /apps/{app_id}/users/by/{alias_label}/{alias_id} | 
 [**viewApiKeys()**](DefaultApi.md#viewApiKeys) | **GET** /apps/{app_id}/auth/tokens | View API keys
+[**viewInAppMessage()**](DefaultApi.md#viewInAppMessage) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id} | View in-app message
+[**viewInAppMessageStats()**](DefaultApi.md#viewInAppMessageStats) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id}/stats | View in-app message stats
+[**viewInAppMessages()**](DefaultApi.md#viewInAppMessages) | **GET** /apps/{app_id}/in_app_messages | View in-app messages
 [**viewJourney()**](DefaultApi.md#viewJourney) | **GET** /apps/{app_id}/journeys/{journey_id} | View journey
 [**viewJourneyStats()**](DefaultApi.md#viewJourneyStats) | **GET** /apps/{app_id}/journeys/{journey_id}/stats | View journey stats
 [**viewJourneys()**](DefaultApi.md#viewJourneys) | **GET** /apps/{app_id}/journeys | View journeys
@@ -595,6 +602,77 @@ Name | Type | Description  | Notes
 ### Return type
 
 **object**
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
+## `createInAppMessage()`
+
+```php
+createInAppMessage($app_id, $create_in_app_message_request): \onesignal\client\model\InAppMessageIdResponse
+```
+
+Create in-app message
+
+Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$create_in_app_message_request = new \onesignal\client\model\CreateInAppMessageRequest(['is_draft' => false, 'in_app_message' => new \onesignal\client\model\CreateInAppMessageInput(['name' => 'YOUR_IN_APP_MESSAGE_NAME', 'display_duration' => 1, 'html' => 'YOUR_HTML'])]); // \onesignal\client\model\CreateInAppMessageRequest
+
+try {
+    $result = $apiInstance->createInAppMessage($app_id, $create_in_app_message_request);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->createInAppMessage: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->createInAppMessage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **create_in_app_message_request** | [**\onesignal\client\model\CreateInAppMessageRequest**](../Model/CreateInAppMessageRequest.md)|  |
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageIdResponse**](../Model/InAppMessageIdResponse.md)
 
 ### Authorization
 
@@ -1257,6 +1335,77 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
+## `deleteInAppMessage()`
+
+```php
+deleteInAppMessage($app_id, $in_app_message_id): \onesignal\client\model\InAppMessageDeleteResponse
+```
+
+Delete in-app message
+
+Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID'; // string | UUID of the in-app message to delete.
+
+try {
+    $result = $apiInstance->deleteInAppMessage($app_id, $in_app_message_id);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->deleteInAppMessage: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->deleteInAppMessage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **in_app_message_id** | **string**| UUID of the in-app message to delete. |
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageDeleteResponse**](../Model/InAppMessageDeleteResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
 
 ### HTTP request headers
 
@@ -3077,6 +3226,79 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
 [[Back to README]](https://github.com/OneSignal/onesignal-php-api)
 
+## `pauseOrResumeInAppMessage()`
+
+```php
+pauseOrResumeInAppMessage($app_id, $in_app_message_id, $set_in_app_message_enabled_request): \onesignal\client\model\InAppMessageStatusResponse
+```
+
+Pause or resume in-app message
+
+Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID'; // string | UUID of the in-app message to pause or resume.
+$set_in_app_message_enabled_request = new \onesignal\client\model\SetInAppMessageEnabledRequest(['enabled' => false]); // \onesignal\client\model\SetInAppMessageEnabledRequest
+
+try {
+    $result = $apiInstance->pauseOrResumeInAppMessage($app_id, $in_app_message_id, $set_in_app_message_enabled_request);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->pauseOrResumeInAppMessage: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->pauseOrResumeInAppMessage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **in_app_message_id** | **string**| UUID of the in-app message to pause or resume. |
+ **set_in_app_message_enabled_request** | [**\onesignal\client\model\SetInAppMessageEnabledRequest**](../Model/SetInAppMessageEnabledRequest.md)|  |
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageStatusResponse**](../Model/InAppMessageStatusResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
 ## `rotateApiKey()`
 
 ```php
@@ -3502,6 +3724,79 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
+## `updateInAppMessage()`
+
+```php
+updateInAppMessage($app_id, $in_app_message_id, $update_in_app_message_request): \onesignal\client\model\InAppMessageIdResponse
+```
+
+Update in-app message
+
+Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID'; // string | UUID of the in-app message to update.
+$update_in_app_message_request = new \onesignal\client\model\UpdateInAppMessageRequest(['is_draft' => false, 'in_app_message' => new \onesignal\client\model\UpdateInAppMessageInput(['name' => 'YOUR_IN_APP_MESSAGE_NAME', 'display_duration' => 1, 'html' => 'YOUR_HTML', 'start_time' => 'YOUR_START_TIME', 'end_time' => 'YOUR_END_TIME', 'triggers' => [new \onesignal\client\model\InAppMessageTriggerSet(['conditions' => [new \onesignal\client\model\InAppMessageTriggerCondition(['kind' => \onesignal\client\model\InAppMessageTriggerCondition::KIND_CUSTOM, 'operator' => \onesignal\client\model\InAppMessageTriggerCondition::OPERATOR_GREATER])]])]])]); // \onesignal\client\model\UpdateInAppMessageRequest
+
+try {
+    $result = $apiInstance->updateInAppMessage($app_id, $in_app_message_id, $update_in_app_message_request);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->updateInAppMessage: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->updateInAppMessage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **in_app_message_id** | **string**| UUID of the in-app message to update. |
+ **update_in_app_message_request** | [**\onesignal\client\model\UpdateInAppMessageRequest**](../Model/UpdateInAppMessageRequest.md)|  |
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageIdResponse**](../Model/InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
 
 ### HTTP request headers
 
@@ -4160,6 +4455,233 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
+## `viewInAppMessage()`
+
+```php
+viewInAppMessage($app_id, $in_app_message_id): \onesignal\client\model\InAppMessageDetailResponse
+```
+
+View in-app message
+
+Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID'; // string | UUID of the in-app message to retrieve.
+
+try {
+    $result = $apiInstance->viewInAppMessage($app_id, $in_app_message_id);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->viewInAppMessage: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->viewInAppMessage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **in_app_message_id** | **string**| UUID of the in-app message to retrieve. |
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageDetailResponse**](../Model/InAppMessageDetailResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
+## `viewInAppMessageStats()`
+
+```php
+viewInAppMessageStats($app_id, $in_app_message_id, $group_by, $click_type, $page_names, $element_names, $show_deleted_pages, $show_deleted_elements): \onesignal\client\model\InAppMessageStatsResponse
+```
+
+View in-app message stats
+
+Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID'; // string | UUID of the in-app message to retrieve stats for.
+$group_by = array('null'); // string[] | Dimensions each row is grouped by: `page_name`, `element_name`, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+$click_type = ''all''; // string | Which clicks the `clicks` field counts. `all` counts every click. `first` counts only the first click a user makes on the in-app message. Later clicks on any element are not counted.
+$page_names = array('null'); // string[] | Only include these pages, comma-separated. Requires `page_name` in `group_by`.
+$element_names = array('null'); // string[] | Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the `data-onesignal-unique-label` values. Requires `element_name` in `group_by`.
+$show_deleted_pages = false; // bool | Include pages that have been removed from the in-app message. No effect without `group_by`.
+$show_deleted_elements = false; // bool | Include clickable elements that have been removed from the in-app message. No effect without `group_by`.
+
+try {
+    $result = $apiInstance->viewInAppMessageStats($app_id, $in_app_message_id, $group_by, $click_type, $page_names, $element_names, $show_deleted_pages, $show_deleted_elements);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->viewInAppMessageStats: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->viewInAppMessageStats: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **in_app_message_id** | **string**| UUID of the in-app message to retrieve stats for. |
+ **group_by** | [**string[]**](../Model/string.md)| Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. | [optional]
+ **click_type** | **string**| Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. | [optional] [default to &#39;all&#39;]
+ **page_names** | [**string[]**](../Model/string.md)| Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. | [optional]
+ **element_names** | [**string[]**](../Model/string.md)| Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. | [optional]
+ **show_deleted_pages** | **bool**| Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional] [default to false]
+ **show_deleted_elements** | **bool**| Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional] [default to false]
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageStatsResponse**](../Model/InAppMessageStatsResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-php-api#full-api-reference)
+[[Back to README]](https://github.com/OneSignal/onesignal-php-api)
+
+## `viewInAppMessages()`
+
+```php
+viewInAppMessages($app_id, $limit, $offset): \onesignal\client\model\InAppMessageListResponse
+```
+
+View in-app messages
+
+Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: rest_api_key
+$config = onesignal\client\Configuration::getDefaultConfiguration()
+                                                ->setRestApiKeyToken('YOUR_REST_API_KEY')
+                                                ->setOrganizationApiKeyToken('YOUR_ORGANIZATION_API_KEY');
+
+
+
+$apiInstance = new onesignal\client\Api\DefaultApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'YOUR_APP_ID'; // string | Your OneSignal App ID in UUID v4 format.
+$limit = 20; // int | In-app messages per page, up to `20`. A larger value returns `20`. A value below `1` also returns `20`.
+$offset = 0; // int | Number of in-app messages to skip.
+
+try {
+    $result = $apiInstance->viewInAppMessages($app_id, $limit, $offset);
+    print_r($result);
+} catch (\onesignal\client\ApiException $e) {
+    echo 'Exception when calling DefaultApi->viewInAppMessages: ', $e->getMessage(), PHP_EOL;
+    echo 'Status Code: ', $e->getCode(), PHP_EOL;
+    // getErrorMessages() flattens any error-envelope shape to a string[];
+    // the raw body remains on getResponseBody().
+    echo 'Error Messages: ', implode(', ', $e->getErrorMessages()), PHP_EOL;
+    echo 'Response Body: ', $e->getResponseBody(), PHP_EOL;
+} catch (\Exception $e) {
+    echo 'Exception when calling DefaultApi->viewInAppMessages: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**| Your OneSignal App ID in UUID v4 format. |
+ **limit** | **int**| In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. | [optional] [default to 20]
+ **offset** | **int**| Number of in-app messages to skip. | [optional] [default to 0]
+
+### Return type
+
+[**\onesignal\client\model\InAppMessageListResponse**](../Model/InAppMessageListResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-php-api#configuration)
 
 ### HTTP request headers
 

@@ -358,6 +358,16 @@ class NotificationWithMeta implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Required properties that can be null. The serializer sends these as null.
+     *
+     * @return string[]
+     */
+    public static function requiredNullables()
+    {
+        return [];
+    }
+
+    /**
      * Array of attributes where the key is the local name,
      * and the value is the original name
      *
@@ -3827,7 +3837,7 @@ class NotificationWithMeta implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets sms_from
      *
-     * @param string|null $sms_from Channel: SMS Phone Number used to send SMS. Should be a registered Twilio phone number in E.164 format.
+     * @param string|null $sms_from Channel: SMS The ID of the sender used to send the SMS or MMS. The ID shows in parentheses next to the name of the sender in Settings > SMS / RCS setup > Senders. Depending on the sender, the ID is a UUID, a Messaging Service ID (e.g. `MGxxxxxxxxxxxxxxx`), or a phone number in E.164 format (e.g. `+12065550123`). Defaults to your default sender. If you use per-sender opt-out with a Messaging Service, use the Messaging Service ID, so that opt-outs from any of its numbers apply.
      *
      * @return self
      */
