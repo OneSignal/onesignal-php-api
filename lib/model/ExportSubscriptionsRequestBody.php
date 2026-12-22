@@ -63,7 +63,8 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         'last_active_since' => 'string',
         'segment_name' => 'string',
         'segment_id' => 'string',
-        'include_unsubscribed' => 'bool'
+        'include_unsubscribed' => 'bool',
+        'subscription_filters' => '\onesignal\client\model\ExportSubscriptionsFilter[]'
     ];
 
     /**
@@ -78,7 +79,8 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         'last_active_since' => null,
         'segment_name' => null,
         'segment_id' => null,
-        'include_unsubscribed' => null
+        'include_unsubscribed' => null,
+        'subscription_filters' => null
     ];
 
     /**
@@ -122,7 +124,8 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         'last_active_since' => 'last_active_since',
         'segment_name' => 'segment_name',
         'segment_id' => 'segment_id',
-        'include_unsubscribed' => 'include_unsubscribed'
+        'include_unsubscribed' => 'include_unsubscribed',
+        'subscription_filters' => 'subscription_filters'
     ];
 
     /**
@@ -135,7 +138,8 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         'last_active_since' => 'setLastActiveSince',
         'segment_name' => 'setSegmentName',
         'segment_id' => 'setSegmentId',
-        'include_unsubscribed' => 'setIncludeUnsubscribed'
+        'include_unsubscribed' => 'setIncludeUnsubscribed',
+        'subscription_filters' => 'setSubscriptionFilters'
     ];
 
     /**
@@ -148,7 +152,8 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         'last_active_since' => 'getLastActiveSince',
         'segment_name' => 'getSegmentName',
         'segment_id' => 'getSegmentId',
-        'include_unsubscribed' => 'getIncludeUnsubscribed'
+        'include_unsubscribed' => 'getIncludeUnsubscribed',
+        'subscription_filters' => 'getSubscriptionFilters'
     ];
 
     /**
@@ -213,6 +218,7 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
         $this->container['segment_name'] = $data['segment_name'] ?? null;
         $this->container['segment_id'] = $data['segment_id'] ?? null;
         $this->container['include_unsubscribed'] = $data['include_unsubscribed'] ?? null;
+        $this->container['subscription_filters'] = $data['subscription_filters'] ?? null;
     }
 
     /**
@@ -348,13 +354,37 @@ class ExportSubscriptionsRequestBody implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets include_unsubscribed
      *
-     * @param bool|null $include_unsubscribed Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+     * @param bool|null $include_unsubscribed Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.
      *
      * @return self
      */
     public function setIncludeUnsubscribed($include_unsubscribed)
     {
         $this->container['include_unsubscribed'] = $include_unsubscribed;
+
+        return $this;
+    }
+
+    /**
+     * Gets subscription_filters
+     *
+     * @return \onesignal\client\model\ExportSubscriptionsFilter[]|null
+     */
+    public function getSubscriptionFilters()
+    {
+        return $this->container['subscription_filters'];
+    }
+
+    /**
+     * Sets subscription_filters
+     *
+     * @param \onesignal\client\model\ExportSubscriptionsFilter[]|null $subscription_filters Filters that choose which Subscriptions of the segment's users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.
+     *
+     * @return self
+     */
+    public function setSubscriptionFilters($subscription_filters)
+    {
+        $this->container['subscription_filters'] = $subscription_filters;
 
         return $this;
     }
