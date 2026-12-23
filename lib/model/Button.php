@@ -61,7 +61,8 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'string',
         'text' => 'string',
-        'icon' => 'string'
+        'icon' => 'string',
+        'icon_type' => 'string'
     ];
 
     /**
@@ -74,7 +75,8 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'id' => null,
         'text' => null,
-        'icon' => null
+        'icon' => null,
+        'icon_type' => null
     ];
 
     /**
@@ -116,7 +118,8 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'id' => 'id',
         'text' => 'text',
-        'icon' => 'icon'
+        'icon' => 'icon',
+        'icon_type' => 'icon_type'
     ];
 
     /**
@@ -127,7 +130,8 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'id' => 'setId',
         'text' => 'setText',
-        'icon' => 'setIcon'
+        'icon' => 'setIcon',
+        'icon_type' => 'setIconType'
     ];
 
     /**
@@ -138,7 +142,8 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'id' => 'getId',
         'text' => 'getText',
-        'icon' => 'getIcon'
+        'icon' => 'getIcon',
+        'icon_type' => 'getIconType'
     ];
 
     /**
@@ -201,6 +206,7 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['id'] = $data['id'] ?? null;
         $this->container['text'] = $data['text'] ?? null;
         $this->container['icon'] = $data['icon'] ?? null;
+        $this->container['icon_type'] = $data['icon_type'] ?? null;
     }
 
     /**
@@ -298,6 +304,30 @@ class Button implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setIcon($icon)
     {
         $this->container['icon'] = $icon;
+
+        return $this;
+    }
+
+    /**
+     * Gets icon_type
+     *
+     * @return string|null
+     */
+    public function getIconType()
+    {
+        return $this->container['icon_type'];
+    }
+
+    /**
+     * Sets icon_type
+     *
+     * @param string|null $icon_type iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.
+     *
+     * @return self
+     */
+    public function setIconType($icon_type)
+    {
+        $this->container['icon_type'] = $icon_type;
 
         return $this;
     }
