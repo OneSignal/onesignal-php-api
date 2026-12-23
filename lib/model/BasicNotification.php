@@ -3513,7 +3513,7 @@ class BasicNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets email_from_name
      *
-     * @param string|null $email_from_name Channel: Email The name the email is from. If not specified, will default to \"from name\" set in the OneSignal Dashboard Email Settings.
+     * @param string|null $email_from_name Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid).
      *
      * @return self
      */
